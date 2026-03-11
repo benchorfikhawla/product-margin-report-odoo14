@@ -1,0 +1,52 @@
+<odoo>
+
+    <template id="report_product_margin_pdf">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <h2>Product Margin Report</h2>
+
+                <p>
+                    From: <t t-esc="doc.date_from"/>
+                    To: <t t-esc="doc.date_to"/>
+                </p>
+
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Sales</th>
+                            <th>Cost</th>
+                            <th>Margin</th>
+                            <th>Margin %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="doc.result_lines" t-as="line">
+                            <td><t t-esc="line.product_id.name"/></td>
+                            <td><t t-esc="line.quantity_sold"/></td>
+                            <td><t t-esc="line.total_sales"/></td>
+                            <td><t t-esc="line.total_cost"/></td>
+                            <td><t t-esc="line.margin"/></td>
+                            <td><t t-esc="line.margin_percent"/>%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Total Margin:
+                    <t t-esc="doc.total_margin"/>
+                </h3>
+
+            </div>
+        </t>
+    </template>
+
+    <record id="action_product_margin_pdf" model="ir.actions.report">
+        <field name="name">Margin PDF</field>
+        <field name="model">product.margin.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">product_margin_report.report_product_margin_pdf</field>
+        <field name="report_file">product_margin_report.report_product_margin_pdf</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_product_margin_tree" model="ir.ui.view">
+        <field name="name">product.margin.report.tree</field>
+        <field name="model">product.margin.report</field>
+        <field name="arch" type="xml">
+            <tree string="Product Margin Report">
+                <field name="product_id"/>
+                <field name="quantity_sold"/>
+                <field name="total_sales"/>
+                <field name="total_cost"/>
+                <field name="margin"/>
+                <field name="margin_percent"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_product_margin_form" model="ir.ui.view">
+        <field name="name">product.margin.report.form</field>
+        <field name="model">product.margin.report</field>
+        <field name="arch" type="xml">
+            <form string="Product Margin Report">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="product_id"/>
+                    <field name="quantity_sold"/>
+                    <field name="total_sales"/>
+                    <field name="total_cost"/>
+                    <field name="margin"/>
+                    <field name="margin_percent"/>
+                </group>
+
+                <footer>
+                    <button name="action_calculate" type="object" string="Calculate" class="btn-primary"/>
+                    <button name="action_export_excel" type="object" string="Export Excel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_margin_report" model="ir.actions.act_window">
+        <field name="name">Product Margin Report</field>
+        <field name="res_model">product.margin.report</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_product_margin_report"
+              name="Margin Report"
+              parent="sale.sale_menu_root"
+              action="action_product_margin_report"/>
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+    <!-- Action ديال Wizard -->
+    <record id="action_product_margin_wizard_dashboard" model="ir.actions.act_window">
+        <field name="name">Product Margin Report</field>
+        <field name="res_model">product.margin.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Button على Sales Dashboard -->
+    <record id="view_sales_dashboard_inherit_margin" model="ir.ui.view">
+        <field name="name">sale.dashboard.margin.report</field>
+        <field name="model">sale.dashboard</field>
+        <field name="inherit_id" ref="sale.sale_dashboard_graph"/>
+        <field name="arch" type="xml">
+            <!-- نضيفو button جديد فـ dashboard -->
+            <xpath expr="//div[@class='o_stat_info']" position="inside">
+                <button type="action"
+                        name="action_product_margin_wizard_dashboard"
+                        string="Product Margin Report"
+                        class="btn btn-primary"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
